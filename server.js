@@ -128,6 +128,14 @@ const FINLAND_RESTAURANTS = [
     address: 'Kiinamyllynkatu 10 D, 20520 Turku',
     sourceUrl: 'https://www.sodexo.fi/ravintolat/flavoria-medisiina-d',
   },
+    {
+        id: '6754',
+        name: 'Restaurant Aalto Tietotekniikantalo',
+        city: 'Espoo',
+        address: 'Konemiehentie 2, 02150 Espoo',
+        sourceUrl: 'https://www.sodexo.fi/en/restaurants/restaurant-aalto-tietotekniikantalo',
+    },
+
 ];
 
 const finlandCache = new Map();

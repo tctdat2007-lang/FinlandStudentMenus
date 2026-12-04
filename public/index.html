@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daily and weekly menus from student restaurants in Finland">
+  <title>Finland Student Menus</title>
+  <link rel="stylesheet" href="/finland.css">
+  <script src="/finland.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-line"><span class="eyebrow">CAMPUS LUNCH GUIDE</span><span class="flag" aria-hidden="true">🇫🇮</span></div>
+      <h1>Finland Student Menus</h1>
+      <p>Discover real daily and weekly lunch menus at Finnish student restaurants.</p>
+      <nav aria-label="Site navigation">
+        <a class="nav-current" href="/">Finland menus</a>
+        <a href="/souslab.html">SousLab demo (USA)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow dark">EXPLORE</span>
+        <h2>Student restaurants</h2>
+        <p class="subheading">Choose a restaurant, then select Daily or Weekly Menu.</p>
+      </div>
+    </div>
+
+    <form id="filter-form" class="filter-form" role="search">
+      <div class="field">
+        <label for="search-name">Restaurant name</label>
+        <input id="search-name" type="search" placeholder="e.g. Metropolia">
+      </div>
+      <div class="field">
+        <label for="search-city">City</label>
+        <select id="search-city">
+          <option value="">All cities</option>
+          <option value="Helsinki">Helsinki</option>
+          <option value="Vantaa">Vantaa</option>
+          <option value="Turku">Turku</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="menu-date">Date for Daily Menu</label>
+        <input id="menu-date" type="date" required>
+      </div>
+      <div class="field checkbox-field">
+        <label for="favorites-only"><input id="favorites-only" type="checkbox"> Favorites only</label>
+      </div>
+    </form>
+
+    <div class="results-header">
+      <p id="status" role="status">Loading restaurants...</p>
+      <p class="source-badge">Real menus from Sodexo</p>
+    </div>
+    <ul id="restaurant-list" class="restaurant-list"></ul>
+
+    <section class="about-data" aria-label="Data information">
+      <h2>About these menus</h2>
+      <p>Menus come from Sodexo's public restaurant menu feeds. Some days may have no published menu, especially on weekends or holidays. Meal prices and allergen information should be checked with the restaurant.</p>
+      <p>This page uses vanilla JavaScript, HTML, CSS and a Node.js backend. Favorites are saved in your browser.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Student Restaurants in Finland · School project</span>
+    <span>Data source: <a href="https://www.sodexo.fi/en/student-restaurants" target="_blank" rel="noopener noreferrer">Sodexo Finland</a></span>
+  </footer>
+</body>
+</html>

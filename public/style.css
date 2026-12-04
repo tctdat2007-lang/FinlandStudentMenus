@@ -1,0 +1,233 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #20292b;
+}
+
+header {
+  background: #174f46;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+header h1 {
+  margin: 0 0 14px;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  max-width: 1050px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+#search-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #c9d1d1;
+  border-radius: 7px;
+  font: inherit;
+  background: white;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid #174f46;
+  outline-offset: 1px;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 7px;
+  padding: 10px 16px;
+  font-weight: bold;
+  border: 0;
+}
+
+.primary-button,
+.menu-button {
+  background: #174f46;
+  color: white;
+}
+
+.primary-button:hover,
+.menu-button:hover {
+  background: #246f62;
+}
+
+.secondary-button {
+  background: #e9eeee;
+  color: #174f46;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.search-hint {
+  color: #667477;
+  font-size: 13px;
+  margin: 14px 0;
+}
+
+#status {
+  margin: 24px 0 14px;
+}
+
+#restaurant-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.restaurant-card {
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+}
+
+.restaurant-card h3 {
+  margin: 0 0 14px;
+  color: #174f46;
+  line-height: 1.3;
+}
+
+.restaurant-card p {
+  color: #555;
+  line-height: 1.5;
+}
+
+.menu-button {
+  margin-top: 6px;
+}
+
+.menu-details {
+  margin-top: 18px;
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.menu-details[hidden],
+#load-more[hidden] {
+  display: none;
+}
+
+.menu-details h4 {
+  color: #174f46;
+  margin-bottom: 14px;
+}
+
+.menu-details h5 {
+  font-size: 14px;
+  margin: 20px 0 8px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.menu-item-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-item-name small {
+  display: block;
+  margin-top: 5px;
+  color: #667477;
+  line-height: 1.4;
+}
+
+.menu-price {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+#load-more {
+  display: block;
+  margin: 24px auto 0;
+}
+
+footer {
+  max-width: 1050px;
+  padding: 20px;
+  margin: 0 auto;
+  text-align: center;
+  color: #728083;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  #search-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  #search-form {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  #restaurant-list {
+    grid-template-columns: 1fr;
+  }
+}

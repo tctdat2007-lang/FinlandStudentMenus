@@ -1,0 +1,66 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f5f8f7; color: #1c3032; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+.site-header { background: linear-gradient(120deg, #10483f, #1e685d); color: #fff; }
+.header-inner { max-width: 1120px; margin: 0 auto; padding: 36px 24px 20px; }
+.brand-line { display: flex; gap: 12px; align-items: center; }
+.eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 700; color: #bfe5db; }
+.eyebrow.dark { color: #237b6a; }
+.flag { font-size: 22px; }
+h1 { margin: 8px 0; font-size: 34px; line-height: 1.2; }
+.site-header p { margin: 6px 0 20px; color: #e1f1ec; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+nav a { text-decoration: none; color: #e5f4f0; border-radius: 7px; padding: 9px 13px; border: 1px solid #ffffff50; font-size: 14px; }
+nav a.nav-current, nav a:hover { color: #10483f; background: #fff; }
+main { max-width: 1120px; padding: 32px 24px 50px; margin: 0 auto; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 18px; }
+h2 { font-size: 24px; margin: 4px 0 8px; }
+.subheading { color: #667977; margin: 0; }
+.filter-form { display: grid; grid-template-columns: 1.15fr 1fr 1fr auto; align-items: end; gap: 14px; background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 4px 20px #133a3210; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 13px; font-weight: 700; }
+.field input:not([type=checkbox]), .field select { width: 100%; border: 1px solid #ccd8d5; border-radius: 7px; padding: 11px 12px; min-height: 42px; font: inherit; background: white; color: #1c3032; }
+.field input:focus, .field select:focus { outline: 2px solid #28806e; outline-offset: 2px; }
+.checkbox-field { align-self: center; white-space: nowrap; }
+.checkbox-field label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.checkbox-field input { accent-color: #176457; width: 17px; height: 17px; }
+.results-header { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 20px 0 14px; }
+#status { font-weight: 600; margin: 0; }
+.source-badge { margin: 0; color: #416e64; background: #e4f1ec; padding: 7px 11px; border-radius: 99px; font-size: 12px; }
+.restaurant-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; padding: 0; list-style: none; margin: 0; align-items: start; }
+.restaurant-card { padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 3px 14px #133a3213; border: 1px solid #eef1ef; }
+.title-row { display: flex; gap: 12px; align-items: start; justify-content: space-between; }
+h3 { margin: 0 0 12px; font-size: 18px; line-height: 1.3; color: #104d44; }
+.favorite-button { background: none; border: 1px solid #d4e1dd; color: #44756a; border-radius: 7px; padding: 6px 8px; cursor: pointer; font-size: 12px; white-space: nowrap; }
+.favorite-button[aria-pressed=true] { background: #fff6db; color: #805b06; border-color: #f2d995; }
+.restaurant-city { color: #104d44; font-weight: 600; margin: 0 0 6px; }
+.address, .provider { margin: 5px 0; color: #5c706c; font-size: 14px; }
+.card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.card-actions button { font: inherit; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 7px; border: 0; cursor: pointer; }
+.primary-button { background: #155447; color: #fff; }
+.secondary-button { background: #e8f1ed; color: #155447; }
+.primary-button.selected, .secondary-button.selected { box-shadow: 0 0 0 2px #46a58b; }
+.card-actions button:disabled { opacity: .6; cursor: wait; }
+.restaurant-link { color: #207a69; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.menu-panel { margin-top: 18px; padding-top: 16px; border-top: 1px solid #dbe5e1; max-height: 460px; overflow-y: auto; font-size: 14px; }
+.menu-header { margin-bottom: 12px; }
+.menu-header h4 { margin: 0 0 3px; font-size: 16px; color: #105449; }
+.menu-timeperiod { margin: 0; color: #688078; font-size: 13px; }
+.menu-day { padding: 0 0 12px; }
+.menu-day h5 { margin: 14px 0 8px; font-size: 14px; color: #205d50; border-bottom: 1px solid #e9efec; padding-bottom: 6px; }
+.dish-row { display: flex; gap: 14px; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eef1ef; }
+.dish-info { min-width: 0; }
+.dish-name { display: block; line-height: 1.4; font-size: 13px; }
+.dish-info small { display: block; margin-top: 4px; font-size: 12px; color: #697d77; }
+.dish-price { color: #184d41; font-size: 12px; font-weight: 700; white-space: normal; max-width: 44%; text-align: right; flex-shrink: 0; }
+.empty-day { color: #6b7e79; font-style: italic; font-size: 13px; }
+.source-link { display: inline-block; margin: 14px 0 4px; font-size: 13px; color: #155b4f; }
+.no-results { grid-column: 1/-1; background: #fff; border-radius: 10px; padding: 25px; color: #687975; }
+.about-data { margin-top: 38px; padding: 20px 22px; border: 1px solid #dceae4; border-radius: 12px; background: #eaf4ef; }
+.about-data h2 { font-size: 18px; }
+.about-data p { margin: 8px 0; color: #4a6760; font-size: 14px; }
+footer { max-width: 1120px; margin: auto; padding: 18px 24px 28px; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; color: #627671; font-size: 12px; }
+footer a { color: #206d5b; }
+@media(max-width: 840px) { .filter-form { grid-template-columns: repeat(2, minmax(0,1fr)); } .checkbox-field { align-self: end; } }
+@media(max-width: 560px) { h1 { font-size: 27px; } .header-inner { padding: 30px 18px 20px; } main { padding: 24px 16px 38px; } .filter-form { grid-template-columns: 1fr; padding: 16px; } .checkbox-field { align-self: start; } .restaurant-list { grid-template-columns: 1fr; } .results-header { align-items: flex-start; flex-direction: column; } .source-badge { align-self: start; } .restaurant-card { padding: 17px; } .title-row { gap: 8px; } .dish-row { gap: 8px; } .dish-price { max-width: 40%; } }

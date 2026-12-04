@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Restaurant Finder</title>
+  <link rel="stylesheet" href="../../../Downloads/FinlandStudentMenus-Daily-Weekly/FinlandStudentMenus-Finland/public/style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Student Restaurant Finder</h1>
+    <p>Find restaurants and explore their menus</p>
+  </header>
+
+  <main>
+    <h2>Restaurants</h2>
+
+    <form id="search-form">
+      <div class="field name-field">
+        <label for="search-name">Restaurant name</label>
+        <input id="search-name" type="search" placeholder="e.g. coffee or pizza">
+      </div>
+
+      <div class="field">
+        <label for="search-state">State</label>
+        <select id="search-state">
+          <option value="">All US states</option>
+          <option value="CO" selected>Colorado (CO)</option>
+          <option value="NY">New York (NY)</option>
+          <option value="CA">California (CA)</option>
+          <option value="TX">Texas (TX)</option>
+          <option value="FL">Florida (FL)</option>
+          <option value="WA">Washington (WA)</option>
+          <option value="IL">Illinois (IL)</option>
+          <option value="MA">Massachusetts (MA)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search-city">City</label>
+        <input id="search-city" type="text" value="Denver" placeholder="e.g. Denver">
+      </div>
+
+      <div class="field">
+        <label for="search-cuisine">Cuisine</label>
+        <input id="search-cuisine" type="text" placeholder="e.g. American">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-button">Search</button>
+        <button type="button" id="reset-search" class="secondary-button">Reset</button>
+      </div>
+    </form>
+
+    <p class="search-hint">City and cuisine require exact spelling. Clear State and City to search across the US.</p>
+    <p id="status" role="status">Loading restaurants...</p>
+    <ul id="restaurant-list"></ul>
+    <button type="button" id="load-more" class="primary-button" hidden>Load more restaurants</button>
+  </main>
+
+  <footer>Demo data: SousLab (US restaurants). Not Finnish student restaurant data.</footer>
+</body>
+</html>

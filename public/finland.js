@@ -107,7 +107,12 @@ const createCard = (restaurant) => {
     favorites = favorites.includes(restaurant.id)
       ? favorites.filter((id) => id !== restaurant.id)
       : [...favorites, restaurant.id];
-    localStorage.setItem(favoritesKey, JSON.stringify(favorites));
+    // Keep favorites working even when the browser blocks localStorage.
+    try {
+      localStorage.setItem(favoritesKey, JSON.stringify(favorites));
+    } catch (error) {
+      console.warn('Favorites could not be saved to this browser:', error);
+    }
     updateFavoriteButton();
     if (favoritesCheckbox.checked) renderRestaurants();
   });
@@ -144,8 +149,12 @@ const createCard = (restaurant) => {
     }
     activeView = view;
     const request = ++currentRequest;
+    const requestedDate = dateInput.value;
+    const requestedDateVersion = dateVersion;
+    const isCurrent = () => request === currentRequest
+      && (view !== 'daily' || requestedDateVersion === dateVersion);
     menuPanel.hidden = false;
-    menuPanel.dataset.date = dateInput.value;
+    menuPanel.dataset.date = requestedDate;
     dailyButton.classList.toggle('selected', view === 'daily');
     weeklyButton.classList.toggle('selected', view === 'weekly');
     menuPanel.textContent = 'Loading menu...';
@@ -153,15 +162,15 @@ const createCard = (restaurant) => {
     weeklyButton.disabled = true;
 
     const params = new URLSearchParams({view});
-    if (view === 'daily') params.set('date', dateInput.value);
+    if (view === 'daily') params.set('date', requestedDate);
 
     try {
       const response = await fetch(`/api/finland/restaurants/${restaurant.id}/menu?${params.toString()}`);
       const menu = await response.json();
       if (!response.ok) throw new Error(menu.message || 'Cannot load menu');
-      if (request === currentRequest) renderMenu(menuPanel, menu);
+      if (isCurrent()) renderMenu(menuPanel, menu);
     } catch (error) {
-      if (request === currentRequest) menuPanel.textContent = error.message;
+      if (isCurrent()) menuPanel.textContent = error.message;
     } finally {
       if (request === currentRequest) {
         dailyButton.disabled = false;
@@ -186,6 +195,28 @@ const createCard = (restaurant) => {
   return card;
 };
 
+// Populate the City dropdown from the API, so new cities (e.g. Espoo)
+// appear automatically whenever a restaurant is added to the backend.
+const updateCityOptions = () => {
+  const previousCity = citySelect.value;
+  const cities = [...new Set(restaurants
+    .map((restaurant) => restaurant.city)
+    .filter((city) => typeof city === 'string' && city.trim())
+    .map((city) => city.trim()))]
+    .sort((a, b) => a.localeCompare(b, 'en'));
+
+  const allCitiesOption = createElement('option', '', 'All cities');
+  allCitiesOption.value = '';
+  const cityOptions = cities.map((city) => {
+    const option = createElement('option', '', city);
+    option.value = city;
+    return option;
+  });
+
+  citySelect.replaceChildren(allCitiesOption, ...cityOptions);
+  citySelect.value = cities.includes(previousCity) ? previousCity : '';
+};
+
 const renderRestaurants = () => {
   const query = searchInput.value.trim().toLowerCase();
   const city = citySelect.value;
@@ -201,7 +232,10 @@ const renderRestaurants = () => {
   statusElement.textContent = `${results.length} student restaurant${results.length === 1 ? '' : 's'} found`;
 
   if (!results.length) {
-    listElement.appendChild(createElement('li', 'no-results', 'No restaurants found. Try changing the filters.'));
+    const message = onlyFavorites && favorites.length === 0
+      ? 'No favorites saved yet. Select ☆ Favorite on a restaurant to add one.'
+      : 'No restaurants found. Try changing the filters.';
+    listElement.appendChild(createElement('li', 'no-results', message));
   }
 };
 
@@ -209,7 +243,10 @@ filterForm.addEventListener('submit', (event) => event.preventDefault());
 searchInput.addEventListener('input', renderRestaurants);
 citySelect.addEventListener('change', renderRestaurants);
 favoritesCheckbox.addEventListener('change', renderRestaurants);
+// Ignore any old Daily Menu response when the user changes the date.
+let dateVersion = 0;
 dateInput.addEventListener('change', () => {
+  dateVersion += 1;
   // Clear the displayed daily menu after changing the date.
   // Click Daily Menu again to load the menu for the new date.
   document.querySelectorAll('.menu-panel:not([hidden])').forEach((panel) => {
@@ -226,7 +263,8 @@ const loadRestaurants = async () => {
     const response = await fetch('/api/finland/restaurants');
     if (!response.ok) throw new Error('Could not load restaurants');
     const result = await response.json();
-    restaurants = result.data || [];
+    restaurants = Array.isArray(result.data) ? result.data : [];
+    updateCityOptions();
     renderRestaurants();
   } catch (error) {
     statusElement.textContent = error.message;

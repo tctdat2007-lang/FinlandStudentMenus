@@ -1,10 +1,10 @@
 {
-  "name": "finlandstudentmenus",
+  "name": "usa-restaurant-finder",
   "version": "1.0.0",
-  "description": "",
+  "description": "Vanilla JavaScript restaurant search, menus, favorites and maps powered by SousLab API",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "node server.js"
   },
   "keywords": [],

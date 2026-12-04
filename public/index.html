@@ -3,72 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Daily and weekly menus from student restaurants in Finland">
-  <title>Finland Student Menus</title>
-  <link rel="stylesheet" href="/finland.css">
-  <script src="/finland.js" defer></script>
+  <title>USA Restaurant Finder | Menus, Favorites & Maps</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-line"><span class="eyebrow">CAMPUS LUNCH GUIDE</span><span class="flag" aria-hidden="true">🇫🇮</span></div>
-      <h1>Finland Student Menus</h1>
-      <p>Discover real daily and weekly lunch menus at Finnish student restaurants.</p>
-      <nav aria-label="Site navigation">
-        <a class="nav-current" href="/">Finland menus</a>
-        <a href="/souslab.html">SousLab demo (USA)</a>
-      </nav>
-    </div>
+  <header>
+    <h1>USA Restaurant Finder</h1>
+    <p>Explore restaurants, menus and locations across the United States</p>
   </header>
 
   <main>
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow dark">EXPLORE</span>
-        <h2>Student restaurants</h2>
-        <p class="subheading">Choose a restaurant, then select Daily or Weekly Menu.</p>
-      </div>
-    </div>
+    <h2>Find restaurants</h2>
 
-    <form id="filter-form" class="filter-form" role="search">
-      <div class="field">
+    <form id="search-form">
+      <div class="field name-field">
         <label for="search-name">Restaurant name</label>
-        <input id="search-name" type="search" placeholder="e.g. Metropolia">
+        <input id="search-name" type="search" placeholder="e.g. coffee or pizza">
       </div>
+
       <div class="field">
-        <label for="search-city">City</label>
-        <select id="search-city">
-          <option value="">All cities</option>
-          <option value="Helsinki">Helsinki</option>
-          <option value="Vantaa">Vantaa</option>
-          <option value="Turku">Turku</option>
+        <label for="search-state">State</label>
+        <select id="search-state">
+          <option value="">All US states</option>
+          <option value="CO" selected>Colorado (CO)</option>
+          <option value="NY">New York (NY)</option>
+          <option value="CA">California (CA)</option>
+          <option value="TX">Texas (TX)</option>
+          <option value="FL">Florida (FL)</option>
+          <option value="WA">Washington (WA)</option>
+          <option value="IL">Illinois (IL)</option>
+          <option value="MA">Massachusetts (MA)</option>
         </select>
       </div>
+
       <div class="field">
-        <label for="menu-date">Date for Daily Menu</label>
-        <input id="menu-date" type="date" required>
+        <label for="search-city">City</label>
+        <input id="search-city" type="text" value="Denver" placeholder="e.g. Denver">
       </div>
-      <div class="field checkbox-field">
-        <label for="favorites-only"><input id="favorites-only" type="checkbox"> Favorites only</label>
+
+      <div class="field">
+        <label for="search-cuisine">Cuisine</label>
+        <input id="search-cuisine" type="text" placeholder="e.g. American">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-button">Search</button>
+        <button type="button" id="reset-search" class="secondary-button">Reset</button>
       </div>
     </form>
 
-    <div class="results-header">
-      <p id="status" role="status">Loading restaurants...</p>
-      <p class="source-badge">Real menus from Sodexo</p>
-    </div>
-    <ul id="restaurant-list" class="restaurant-list"></ul>
+    <p class="search-hint">City and cuisine require exact spelling. Clear State and City to search across the US.</p>
 
-    <section class="about-data" aria-label="Data information">
-      <h2>About these menus</h2>
-      <p>Menus come from Sodexo's public restaurant menu feeds. Some days may have no published menu, especially on weekends or holidays. Meal prices and allergen information should be checked with the restaurant.</p>
-      <p>This page uses vanilla JavaScript, HTML, CSS and a Node.js backend. Favorites are saved in your browser.</p>
-    </section>
+    <div class="results-toolbar">
+      <h2>Restaurants</h2>
+      <div class="results-actions">
+        <label class="menu-filter"><input type="checkbox" id="menus-only"> Menus available</label>
+        <button type="button" id="find-nearest" class="secondary-button" title="Highlight the closest restaurant among the results currently displayed">Find nearest shown</button>
+        <button type="button" id="clear-location" class="secondary-button" hidden>Clear location</button>
+        <button type="button" id="show-favorites" class="favorites-filter" aria-pressed="false">
+          <span aria-hidden="true">♥</span> Favorites <span id="favorite-count">(0)</span>
+        </button>
+      </div>
+    </div>
+    <p id="location-status" class="location-status" role="status" aria-live="polite" hidden></p>
+
+    <p id="status" role="status" aria-live="polite">Loading restaurants...</p>
+    <ul id="restaurant-list"></ul>
+    <button type="button" id="load-more" class="primary-button" hidden>Load more restaurants</button>
   </main>
 
+  <!-- Native HTML dialogs: no JavaScript or CSS frameworks required. -->
+  <dialog id="menu-dialog" class="details-dialog" aria-labelledby="menu-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow">Restaurant menu</p>
+        <h2 id="menu-dialog-title">Menu</h2>
+        <p id="menu-dialog-location" class="dialog-subtitle"></p>
+      </div>
+      <button type="button" id="close-menu" class="dialog-close" aria-label="Close menu">×</button>
+    </div>
+    <div id="menu-dialog-body" class="dialog-body" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="map-dialog" class="details-dialog map-dialog" aria-labelledby="map-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow">Restaurant location</p>
+        <h2 id="map-dialog-title">Map</h2>
+        <p id="map-dialog-location" class="dialog-subtitle"></p>
+      </div>
+      <button type="button" id="close-map" class="dialog-close" aria-label="Close map">×</button>
+    </div>
+    <div class="map-container">
+      <iframe id="map-frame" title="Restaurant location on Google Maps" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="map-footer">
+      <small>If the embedded map does not load, open it directly:</small>
+      <div class="map-links">
+        <a id="map-external-link" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+        <a id="map-openstreetmap-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>
+      </div>
+    </div>
+  </dialog>
+
   <footer>
-    <span>Student Restaurants in Finland · School project</span>
-    <span>Data source: <a href="https://www.sodexo.fi/en/student-restaurants" target="_blank" rel="noopener noreferrer">Sodexo Finland</a></span>
+    Restaurant information and menus provided by SousLab (United States). Daily/weekly student meal schedules are not available from this data source.
   </footer>
 </body>
 </html>
